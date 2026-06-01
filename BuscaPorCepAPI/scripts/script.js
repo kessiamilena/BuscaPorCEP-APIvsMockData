@@ -20,36 +20,44 @@ function limparCampos() {
 }
 
 function buscarCep() {
-    const cep = campoCep.value.replace("-", "").trim();
+
+    // Pega o valor digitado no campo e remove tudo que não for número (\D)
+    // \D é o oposto de \d que representa os dígitos numéricos (0-9)
+    // g -> significa "global", o que quer dizer que estamos aplicando a remoção em todos os caracteres, não só no primeiro
+    // trim() -> remove espaços em branco no início e fim do texto digitado
+    const cep = campoCep.value.replace(/\D/g, "").trim();
 
     if(cep.length !== 8) {
         alert("CEP inválido!");
         limparCampos();
-        return;
+        return; // quebra o código aqui mesmo, não executa mais nada para baixo
     }
 
-    const url = `https://viacep.com.br/ws/${cep}/json/`;
+    const url = `https://viacep.com.br/ws/${cep}/json/`
 
-    // Faz a requisição HTTP para a URL da API
-    // busca as informações dentro do Viacep
+    // faz a requisição HTTP para a URL da API
+    // busca as informações dentro do ViaCep
     fetch(url)
+    // .then -> executa a próxima ação quando a anterior terminar
     .then(response => response.json()) // quando a resposta chega, converte para JSON
-    .then(dados => {
+    .then(dados => { // executa quando o JSON já foi convertido
 
-        // Verifica se a API retornou um erro (CEP não existe)
+        // verifica se a API retornou um erro (CEP não existe)
+        console.log(dados);
+
         if(dados.erro) {
             alert("CEP não encontrado!");
             limparCampos();
-            return; // interrompe a execução
+            return;
         }
 
-        // Se der tudo certo, preenche os campos com os dados recebidos
+        // Se tudo der certo, preenche os campos com os dados recebidos
         preencherCampos(dados);
     })
     // Caso aconteça algum erro na requisição (ex. sem internet)
     .catch(() => {
-        alert("Erro ao buscar o CEP.");
+        alert("Erro ao buscar CEP.");
     })
 }
 
-botaoBuscar.addEventListener("click", buscarCep)
+botaoBuscar.addEventListener("click", buscarCep);

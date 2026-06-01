@@ -1,6 +1,4 @@
-
-// base de dados
-const cepsMockados = {
+ const cepMockados = {
     "01001000": {
         logradouro: "Praça da Sé",
         bairro: "Sé",
@@ -15,9 +13,9 @@ const cepsMockados = {
     },
     "30140071": {
         logradouro: "Avenida Brasil",
-        bairro: "Santa Efigênia",
-        localidade: "Belo Horizonte",
-        uf: "MG"
+        bairro: "Centro",
+        localidade: "Rio de Janeiro",
+        uf: "RJ"
     },
     "80010000": {
         logradouro: "Praça Tiradentes",
@@ -25,7 +23,7 @@ const cepsMockados = {
         localidade: "Curitiba",
         uf: "PR"
     }
-};
+ }
 
 const campoCep = document.getElementById("cep");
 const botaoBuscar = document.getElementById("botao-buscar");
@@ -51,20 +49,32 @@ function limparCampos() {
 function buscarCep() {
 
     // Pega o valor digitado no campo e remove tudo que não for número (\D)
-    // É o oposto de \d que representa os dígitos numéricos (0-9)
-    // g -> significa "global", o que quer dizer que estamos aplicando a remoção em todos os caracteres, não só no primeiro.
-    // trim() -> remove espaços do inicio e no fim
+    // \D é o oposto de \d que representa os dígitos numéricos (0-9)
+    // g -> significa "global", o que quer dizer que estamos aplicando a remoção em todos os caracteres, não só no primeiro
+    // trim() -> remove espaços em branco no início e fim do texto digitado
     const cep = campoCep.value.replace(/\D/g, "").trim();
 
     if(cep.length !== 8) {
         alert("CEP inválido!");
         limparCampos();
-        return;
+        return; // quebra o código aqui mesmo, não executa mais nada para baixo
     }
 
-    const dadosCep = cepsMockados[cep]; // pega o cep e armazena dentro de dados
+    // a variável cep recebe o valor - ex. 80010000
 
-    if(!dadosCep) { // se o cep digitado não existir
+    const dadosCep = cepMockados[cep];
+    // diferente de cepMockados.cep (que ele procuraria literalmente uma variável chamada cep dentro do objeto)
+
+    // dadosCep vai receber cepMockados com a informação do cep armazenado, no caso:
+    /*  {
+            logradouro: "Praça Tiradentes",
+            bairro: "Centro",
+            localidade: "Curitiba",
+            uf: "PR"
+        }
+    */
+
+    if(!dadosCep) {
         alert("CEP não encontrado na base de dados.");
         limparCampos();
         return;
